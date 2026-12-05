@@ -235,6 +235,7 @@ const WithTooltip: FunctionComponent<PropsT> = ({
         // TODO: I guess, it should be something more complex here,
         // to actually respond to the first / whatever touch we need.
         const touch = e.targetTouches.item(0);
+        if (!touch) throw Error('Missing first touch');
         updatePortalPosition(touch.clientX, touch.clientY);
 
         onTouchStart?.(e);
