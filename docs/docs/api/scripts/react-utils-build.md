@@ -56,7 +56,8 @@ It does a bunch of things:
 
 - Builds TypeScript declarations for SCSS modules.
 
-- Builds TypeScript declarations for library code.
+- Builds TypeScript declarations for the library code, if `tsconfig.types.json`
+  config file is found in the current working directory.
 
 - Builds an &ldquo;intermediate&rdquo; library distribution, intended for
   [Webpack] consumption in host projects. This code version has all TypeScript
@@ -81,6 +82,9 @@ To build a web application, use `-t app-production` or `-t app-development`
 as the build script argument. In these mode this script does the following:
 
 - Builds TypeScript declarations for SCSS modules.
+
+- Builds TypeScript declarations for the application code,
+  if `tsconfig.types.json` config file is found in the current working directory.
 
 - Builds with [Babel] the production or development version of the code
   for server-side environment.
