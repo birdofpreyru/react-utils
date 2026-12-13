@@ -1,5 +1,5 @@
 {
-  "version": "1.59.2",
+  "version": "1.59.3",
   "bin": {
     "react-utils-build": "bin/build.js",
     "react-utils-run-with-babel": "bin/run-with-babel.js",

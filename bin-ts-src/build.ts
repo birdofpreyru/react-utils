@@ -4,7 +4,15 @@
 //* global console, process */
 
 import childProcess from 'node:child_process';
-import fs from 'node:fs';
+
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
+
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
@@ -90,7 +98,7 @@ const sourceDir = path.resolve(cwd, args.inDir);
 
 /* Prepares output directory: cleans existing files, creates the folders. */
 rimraf.sync(buildDir);
-fs.mkdirSync(buildDir, { recursive: true });
+mkdirSync(buildDir, { recursive: true });
 
 /**
  * The build of TypeScript types for TS code modules.
@@ -98,9 +106,13 @@ fs.mkdirSync(buildDir, { recursive: true });
  * For now, it relies on the standard names of configuration files.
  */
 async function buildCodeTypes() {
-  console.log('Building code types...');
-  await exec(`${cwd}/node_modules/.bin/tsc --project tsconfig.types.json`);
-  await exec(`${cwd}/node_modules/.bin/tsc-alias -p tsconfig.types.json`);
+  if (existsSync(`${cwd}/tsconfig.types.json`)) {
+    console.log('Building code types...');
+    await exec(`${cwd}/node_modules/.bin/tsc --project tsconfig.types.json`);
+    await exec(`${cwd}/node_modules/.bin/tsc-alias -p tsconfig.types.json`);
+  } else {
+    console.log('Missing "tsconfig.types.json" - types build is skipped');
+  }
 }
 
 /**
@@ -211,7 +223,7 @@ function handleWebpackCompilationResults(
     stats?.toJson({ all: false, chunkGroups: true }).namedChunkGroups,
     (item) => item.assets?.map(({ name }) => name),
   );
-  fs.writeFileSync(
+  writeFileSync(
     `${webpackOutDir}/__chunk_groups__.json`,
     JSON.stringify(chunks, null, 2),
   );
@@ -349,22 +361,31 @@ function copyFromFolder(
   secondary?: boolean,
 ) {
   if (!secondary) console.log('Copying files...');
-  fs.readdirSync(from, { withFileTypes: true }).forEach((item) => {
+  readdirSync(from, { withFileTypes: true }).forEach((item) => {
     if (item.isDirectory()) {
       copyFromFolder(`${from}/${item.name}`, `${to}/${item.name}`, regex, true);
     } else if (item.isFile() && item.name.match(regex)) {
-      fs.mkdirSync(to, { recursive: true });
-      fs.copyFileSync(`${from}/${item.name}`, `${to}/${item.name}`);
+      mkdirSync(to, { recursive: true });
+      copyFileSync(`${from}/${item.name}`, `${to}/${item.name}`);
     }
   });
 }
 
 void (async () => {
   assertBuildType(args.buildType);
+
+  // NOTE: In most cases, we only need code types for library builds,
+  // however in some cases we may use outputs of app builds also as library
+  // dependencies in related projects, thus also need types for them,
+  // see: https://github.com/birdofpreyru/react-utils/issues/497
+  //
+  // Thus, for now, let's always build the code styles, if "tsconfig.types.json"
+  // config is present in the current working directory.
+  await buildCodeTypes();
+
   await buildScssTypes();
 
   if (args.buildType === 'library') {
-    await buildCodeTypes();
     await buildLibIntermediates();
 
     await buildWithBabelForServerSide({
