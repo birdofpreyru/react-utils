@@ -15,4 +15,4 @@ implements required setup, and provides usage examples.
 
 [&rArr; Documentation &lArr;](https://dr.pogodin.studio/docs/react-utils/index.html)
 
-[![Sponsor](.README/sponsor.svg)](https://github.com/sponsors/birdofpreyru)
+[![Sponsor via GitHub](https://raw.githubusercontent.com/birdofpreyru/react-utils/refs/heads/master/.README/sponsor-github.svg)](https://github.com/sponsors/birdofpreyru)

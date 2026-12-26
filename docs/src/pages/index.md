@@ -16,7 +16,7 @@ is yet another [ReactJS] development kit. It provides a selection of
 and [utilities](/docs/api#utilities)
 routinely necessary in most [ReactJS] projects.
 
-[![Sponsor](../../../.README/sponsor.svg)](https://github.com/sponsors/birdofpreyru)
+[![Sponsor via GitHub](../../../.README/sponsor-github.svg)](https://github.com/sponsors/birdofpreyru)
 
 It is intended for a freelance developer who has to rapidly prototype and
 then simultaneously develop and maintain different [ReactJS] projects at

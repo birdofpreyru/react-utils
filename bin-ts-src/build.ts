@@ -374,6 +374,9 @@ function copyFromFolder(
 void (async () => {
   assertBuildType(args.buildType);
 
+  // BEWARE: SCSS types should be build prior to code types.
+  await buildScssTypes();
+
   // NOTE: In most cases, we only need code types for library builds,
   // however in some cases we may use outputs of app builds also as library
   // dependencies in related projects, thus also need types for them,
@@ -382,8 +385,6 @@ void (async () => {
   // Thus, for now, let's always build the code styles, if "tsconfig.types.json"
   // config is present in the current working directory.
   await buildCodeTypes();
-
-  await buildScssTypes();
 
   if (args.buildType === 'library') {
     await buildLibIntermediates();
