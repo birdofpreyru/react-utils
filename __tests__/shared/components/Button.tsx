@@ -5,7 +5,7 @@ import { StaticRouter } from 'react-router';
 
 import { describe, test } from '@jest/globals';
 
-import Button from 'components/Button';
+import { Button } from 'components/Button';
 import { snapshot } from 'utils/jest';
 
 function noop() {

@@ -133,7 +133,7 @@ export const BaseButton: FunctionComponent<PropsT> = ({
   );
 };
 
-const Button: FunctionComponent<
+export const Button: FunctionComponent<
   Omit<PropsT, 'theme'> & { theme?: ThemeT }
 > = ({ theme, ...rest }) => {
   const composed = useTheme('Button', defaultTheme, theme);
@@ -141,5 +141,3 @@ const Button: FunctionComponent<
   // eslint-disable-next-line react/jsx-props-no-spreading
   return <BaseButton {...rest} theme={composed} />;
 };
-
-export default Button;
