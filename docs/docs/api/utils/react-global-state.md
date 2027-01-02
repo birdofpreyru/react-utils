@@ -34,14 +34,24 @@ incoming HTTP request object via SSR context, attaching it as `req` field to
 the context.
 
 :::info
-In case of the `useSsrContext()` hook the exported version has a modified typing,
-compared to that of the original [useSsrContext()],
-to reflect that it returns an extended version of
-[SsrContext](https://dr.pogodin.studio/docs/react-global-state/docs/api/classes/ssrcontext)
-class, with `chunkGroups`, `chunks`, `req`, and `status` fields added by
-the library's SSR setup.
+In the case of `useSsrContext()` hook, the exported version has a modified
+typing, compared to that of the original [useSsrContext()], to reflect that it
+returns an extended version of [SsrContext] object, with additional fields added
+by the library's SSR setup:
+
+- `chunkGroups`;
+- `chunks` (read-only);
+- `req`;
+- `status` (read-only);
+
+and also this additional method:
+
+- `.setStatus(status: number, redirectTo?: string): void` &mdash; it allows
+  to set `status` field, and, optionally, to request a redirect of the incoming
+  request.
 :::
 
+[SsrContext]: https://dr.pogodin.studio/docs/react-global-state/docs/api/classes/ssrcontext
 [client]: /docs/api/functions/client
 [server]: /docs/api/functions/server
-[useSsrContext()](https://dr.pogodin.studio/docs/react-global-state/docs/api/hooks/useSsrContext)
+[useSsrContext()]: https://dr.pogodin.studio/docs/react-global-state/docs/api/hooks/useSsrContext
