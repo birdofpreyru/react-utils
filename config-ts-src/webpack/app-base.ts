@@ -292,6 +292,11 @@ export default function configFactory({
     context,
     entry: normalizedEntry,
     experiments: { css: true },
+    ignoreWarnings: [
+      // We don't care about the order of CSS chunks - CSS Modules and React
+      // Themes make our styling agnostic of CSS chunks order.
+      /Conflicting order between css/,
+    ],
     mode,
     module: {
       generator: {
