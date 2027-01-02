@@ -231,10 +231,9 @@ test(
   'Server-side rendering (SSR); injection of CSS chunks & Redux state',
   async () => coreTest(mockWebpackConfig(), {
     Application: () => {
-      const context = useSsrContext();
-      if (!context) throw Error('Missing context');
-      context.chunks.push('test-chunk-a');
-      context.chunks.push('test-chunk-b');
+      const { chunks } = useSsrContext();
+      chunks.push('test-chunk-a');
+      chunks.push('test-chunk-b');
       return <div>Hello Wold!</div>;
     },
     beforeRender: () => ({
@@ -249,9 +248,7 @@ test(
   'Setting of response HTTP status the server-side rendering',
   async () => coreTest(mockWebpackConfig(), {
     Application: () => {
-      const context = useSsrContext();
-      if (!context) throw Error('Missing context');
-      context.setStatus(404);
+      useSsrContext().setStatus(404);
       return <div>404 Error Test</div>;
     },
     maxSsrRounds: 3,

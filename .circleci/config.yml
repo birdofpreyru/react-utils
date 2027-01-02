@@ -27,12 +27,12 @@ version: 2.1
 jobs:
   test-node-24: # Maintenance LTS, EOL 2028.04.30
     docker:
-      - image: cimg/node:24.22
+      - image: cimg/node:24.24
     steps:
       *install-build-test
   test-node-26: # Active LTS, EOL 2029.04.30
     docker:
-      - image: cimg/node:26.13
+      - image: cimg/node:26.15
     steps:
       - when:
           condition: true

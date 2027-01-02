@@ -34,9 +34,7 @@ function noop() {
 beforeAll(() => {
   renderer = factory(mockWebpackConfig(), {
     Application: (): undefined => {
-      const context = useSsrContext();
-      if (!context) throw Error('Missing context');
-      context.setStatus(mockStatus);
+      useSsrContext().setStatus(mockStatus);
     },
     logger: {
       debug: noop,
